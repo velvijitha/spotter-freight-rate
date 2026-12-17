@@ -1,0 +1,26 @@
+,coef
+level_2025Q1,-0.026792
+level_2025Q2,-0.00852
+level_2025Q3,0.005299
+level_2025Q4,0.030342
+ramp_Dry Van_3,0.001524
+ramp_Dry Van_7,0.000368
+ramp_Dry Van_14,0.002226
+ramp_Dry Van_21,0.005768
+ramp_Dry Van_28,0.009631
+ramp_Dry Van_35,-0.005801
+ramp_Dry Van_45,0.026239
+ramp_Flatbed_3,0.001629
+ramp_Flatbed_7,0.00024
+ramp_Flatbed_14,0.007928
+ramp_Flatbed_21,0.016686
+ramp_Flatbed_28,0.018131
+ramp_Flatbed_35,0.019493
+ramp_Flatbed_45,0.032815
+ramp_Reefer_3,0.001482
+ramp_Reefer_7,0.002102
+ramp_Reefer_14,0.002416
+ramp_Reefer_21,0.009137
+ramp_Reefer_28,0.019344
+ramp_Reefer_35,-0.001321
+ramp_Reefer_45,0.033632

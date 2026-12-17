@@ -1,0 +1,19 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+~$*.docx
+scratch_*.py
+
+# Spotter's raw assessment data is not redistributed; place the provided files in data/
+data/*
+!data/README.md
+!data/december_chart_inputs.csv
+
+# big generated files, rebuilt by python -m src.train_predict
+artifacts/lgbm_seed*.txt
+artifacts/outlier_flags.csv
+
+# my own recording notes
+reports/loom_script.md

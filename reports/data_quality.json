@@ -1,0 +1,49 @@
+{
+  "train_rows": 48000,
+  "validation_rows": 12000,
+  "train_dates": [
+    "2025-01-01",
+    "2025-10-31"
+  ],
+  "validation_dates": [
+    "2025-11-01",
+    "2025-12-31"
+  ],
+  "duplicate_load_ids": 0,
+  "negative_weight": {
+    "train": 292,
+    "validation": 145
+  },
+  "missing_weight": {
+    "train": 300,
+    "validation": 165
+  },
+  "weight_at_cap_47500": {
+    "train": 1204,
+    "validation": 301
+  },
+  "missing_market_index": {
+    "train": 374,
+    "validation": 249
+  },
+  "mislabeled_rates": {
+    "total": 677,
+    "too_low": 337,
+    "too_high": 340,
+    "share_%": 1.41
+  },
+  "clean_residual_std_log": 0.018,
+  "new_cities_in_validation": [
+    "Allentown",
+    "Charlotte",
+    "Chicago",
+    "Jackson",
+    "Knoxville",
+    "Laredo",
+    "Norfolk",
+    "San Diego"
+  ],
+  "validation_rows_touching_new_city": 1447,
+  "market_index_within_day_std": 0.0249,
+  "market_index_elasticity_log_per_unit": 0.1006
+}

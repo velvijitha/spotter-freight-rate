@@ -1,0 +1,99 @@
+training rows: 48,000  flagged mislabeled rates: 677
+
+[1] models vs baselines
+  Baseline: equipment median $/mile             2025-05  MAE=153.72  MAPE=8.93%
+  Baseline: equipment median $/mile             2025-07  MAE=172.41  MAPE=7.96%
+  Baseline: equipment median $/mile             2025-09  MAE=175.09  MAPE=8.09%
+  Baseline: lane+equipment median $/mile        2025-05  MAE=156.94  MAPE=6.32%
+  Baseline: lane+equipment median $/mile        2025-07  MAE=94.17  MAPE=3.95%
+  Baseline: lane+equipment median $/mile        2025-09  MAE=84.68  MAPE=3.54%
+  Baseline: ridge on log $/mile                 2025-05  MAE=49.43  MAPE=2.06%
+  Baseline: ridge on log $/mile                 2025-07  MAE=66.47  MAPE=2.87%
+  Baseline: ridge on log $/mile                 2025-09  MAE=94.75  MAPE=4.06%
+  LightGBM only (time features in trees)        2025-05  MAE=48.88  MAPE=2.01%
+  LightGBM only (time features in trees)        2025-07  MAE=43.75  MAPE=1.87%
+  LightGBM only (time features in trees)        2025-09  MAE=42.79  MAPE=1.81%
+  Calendar curve + LightGBM (final)             2025-05  MAE=34.34  MAPE=1.42%
+  Calendar curve + LightGBM (final)             2025-07  MAE=41.82  MAPE=1.76%
+  Calendar curve + LightGBM (final)             2025-09  MAE=45.89  MAPE=1.94%
+
+[2] ablations
+  Calendar curve + LightGBM (final)             2025-05  MAE=34.34  MAPE=1.42%
+  Calendar curve + LightGBM (final)             2025-07  MAE=41.82  MAPE=1.76%
+  Calendar curve + LightGBM (final)             2025-09  MAE=45.89  MAPE=1.94%
+  + quote_signal                                2025-05  MAE=43.73  MAPE=1.64%
+  + quote_signal                                2025-07  MAE=60.68  MAPE=2.84%
+  + quote_signal                                2025-09  MAE=45.71  MAPE=1.95%
+  - calendar curve (no quarter cycle / level)   2025-05  MAE=58.54  MAPE=2.39%
+  - calendar curve (no quarter cycle / level)   2025-07  MAE=56.29  MAPE=2.39%
+  - calendar curve (no quarter cycle / level)   2025-09  MAE=122.59  MAPE=5.11%
+  - market_index features                       2025-05  MAE=50.31  MAPE=1.99%
+  - market_index features                       2025-07  MAE=54.90  MAPE=2.27%
+  - market_index features                       2025-09  MAE=64.05  MAPE=2.67%
+  - weight                                      2025-05  MAE=61.21  MAPE=2.54%
+  - weight                                      2025-07  MAE=64.80  MAPE=2.73%
+  - weight                                      2025-09  MAE=68.05  MAPE=2.87%
+  - coordinates                                 2025-05  MAE=54.20  MAPE=2.50%
+  - coordinates                                 2025-07  MAE=58.18  MAPE=2.66%
+  - coordinates                                 2025-09  MAE=61.20  MAPE=2.80%
+  - day_of_week                                 2025-05  MAE=35.67  MAPE=1.47%
+  - day_of_week                                 2025-07  MAE=41.62  MAPE=1.75%
+  - day_of_week                                 2025-09  MAE=45.54  MAPE=1.93%
+  num_leaves=63                                 2025-05  MAE=34.85  MAPE=1.44%
+  num_leaves=63                                 2025-07  MAE=41.78  MAPE=1.75%
+  num_leaves=63                                 2025-09  MAE=45.74  MAPE=1.93%
+  min_data_in_leaf=100                          2025-05  MAE=34.52  MAPE=1.43%
+  min_data_in_leaf=100                          2025-07  MAE=41.91  MAPE=1.76%
+  min_data_in_leaf=100                          2025-09  MAE=45.90  MAPE=1.94%
+  huber loss                                    2025-05  MAE=89.40  MAPE=3.59%
+  huber loss                                    2025-07  MAE=84.35  MAPE=3.54%
+  huber loss                                    2025-09  MAE=82.73  MAPE=3.38%
+
+[3] boosting rounds
+           MAE  MAPE_%
+rounds                
+250     43.218   1.827
+500     41.542   1.749
+1000    40.838   1.716
+1500    40.616   1.705
+2000    40.568   1.701
+3000    40.554   1.698
+
+[4] cold-start cities
+  cold start lane+equipment median     unseen MAPE=8.00%  seen MAPE=3.59%
+  cold start ridge on log $/mile       unseen MAPE=4.10%  seen MAPE=4.05%
+  cold start LightGBM                  unseen MAPE=2.09%  seen MAPE=1.96%
+
+[5] quote_signal leakage check
+  train corr by month: {'1': 0.9962, '2': 0.9961, '3': 0.9967, '4': -0.9932, '5': -0.9938, '6': 0.997, '7': -0.9937, '8': -0.0204, '9': 0.9969, '10': -0.9938}
+  detector on Sep/Oct: {'9': 0.9908, '10': -0.987}  validation: {'11': 0.0, '12': -0.0137}
+  August stress test MAPE: with qs 3.50%  without 1.32%
+
+[6] random K-fold (for contrast only)
+  random 5-fold: MAE=30.69  MAPE=1.31%
+
+[7] quarter-end bias by equipment
+  bias (%) in last 30 days of quarter: {'Jun': {'Dry Van': -0.4, 'Flatbed': -0.38, 'Reefer': -0.69}, 'Sep': {'Dry Van': 0.05, 'Flatbed': 0.1, 'Reefer': 0.26}}
+
+=== backtest summary (mean of 3 folds, clean test rows) ===
+                                            MAE     RMSE  MAPE_%  MedAPE_%  MAE_all_rows  MAPE_all_rows_%
+model                                                                                                    
+Baseline: equipment median $/mile       167.072  233.957   8.328     6.736       219.349           10.534
+Baseline: lane+equipment median $/mile  111.930  159.398   4.604     4.107       165.082            6.890
+Baseline: ridge on log $/mile            70.217   96.240   2.998     2.779       123.823            5.291
+LightGBM only (time features in trees)   45.143   65.308   1.895     1.606        99.111            4.250
+Calendar curve + LightGBM (final)        40.682   58.328   1.708     1.485        94.670            4.049
+
+=== ablations ===
+                                                MAE     RMSE  MAPE_%  MedAPE_%  MAE_all_rows  MAPE_all_rows_%
+model                                                                                                        
+Calendar curve + LightGBM (final)            40.682   58.328   1.708     1.485        94.670            4.049
++ quote_signal                               50.038   74.964   2.142     1.644       103.799            4.476
+- calendar curve (no quarter cycle / level)  79.139  107.827   3.294     3.037       132.633            5.571
+- market_index features                      56.419   80.406   2.309     2.051       110.132            4.667
+- weight                                     64.685   90.228   2.717     2.461       118.386            5.054
+- coordinates                                57.861   78.122   2.657     2.261       111.667            4.987
+- day_of_week                                40.944   58.711   1.716     1.486        94.926            4.057
+num_leaves=63                                40.788   58.558   1.709     1.483        94.776            4.050
+min_data_in_leaf=100                         40.776   58.472   1.712     1.483        94.762            4.054
+huber loss                                   85.492  134.933   3.504     2.545       138.855            5.863

@@ -1,0 +1,6 @@
+model,MAE,RMSE,MAPE_%,MedAPE_%,MAE_all_rows,MAPE_all_rows_%
+Baseline: equipment median $/mile,167.072,233.957,8.328,6.736,219.349,10.534
+Baseline: lane+equipment median $/mile,111.93,159.398,4.604,4.107,165.082,6.89
+Baseline: ridge on log $/mile,70.217,96.24,2.998,2.779,123.823,5.291
+LightGBM only (time features in trees),45.143,65.308,1.895,1.606,99.111,4.25
+Calendar curve + LightGBM (final),40.682,58.328,1.708,1.485,94.67,4.049

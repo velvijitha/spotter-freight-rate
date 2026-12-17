@@ -1,0 +1,12 @@
+{
+  "Jun": {
+    "Dry Van": -0.4,
+    "Flatbed": -0.38,
+    "Reefer": -0.69
+  },
+  "Sep": {
+    "Dry Van": 0.05,
+    "Flatbed": 0.1,
+    "Reefer": 0.26
+  }
+}
